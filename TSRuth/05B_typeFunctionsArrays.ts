@@ -1,0 +1,89 @@
+// ******************************************
+// 3. Arrays
+// ******************************************
+
+
+
+// ******************************************
+// A. forEach()
+// ******************************************
+
+// The forEach() method executes a provided function once for each array element. 
+// It's great for side effects, such as logging or performing an action for each item, but it doesn't return a new array.
+
+const numbersArr: number[] = [1, 2, 3, 4, 5];
+
+numbersArr.forEach((num) => {
+  console.log(num * 2);
+});
+// Output:
+// 2
+// 4
+// 6
+// 8
+// 10
+
+// Unlike for loops, you can't stop or break a forEach() loop. It will always run through every single element.
+// Other Useful Array Iteration Methods
+// While forEach() is useful, other methods are better suited for specific tasks.
+
+
+
+// ******************************************
+// B. map()
+// ******************************************
+
+// The map() method creates a new array by calling a provided function on every element in the original array. 
+// This is perfect for transforming data.
+
+const numbersArr2: number[] = [1, 2, 3, 4, 5];
+const doubledNumbers: number[] = numbersArr2.map((num) => num * 2);
+
+console.log(doubledNumbers);
+// Output: [2, 4, 6, 8, 10]
+
+// The key difference from forEach() is that map() returns a new array, leaving the original array unchanged.
+
+
+// ******************************************
+// C. filter()
+// ******************************************
+
+// The filter() method creates a new array containing only the elements that pass a test implemented by a provided function.
+
+const numbersArr3: number[] = [1, 2, 3, 4, 5];
+const evenNumbers: number[] = numbersArr3.filter((num) => num % 2 === 0);
+
+console.log(evenNumbers);
+// Output: [2, 4]
+
+// Like map(), filter() also returns a new array and is non-destructive.
+
+// ******************************************
+// D. reduce()
+// ******************************************
+
+// The reduce() method executes a "reducer" function on each element of the array, resulting in a 
+// single output value. It's often used to calculate a single value from an array, such as a sum or a total count.
+
+
+const numbers: number[] = [1, 2, 3, 4, 5];
+const sum: number = numbers.reduce((accumulator, currentNum) => accumulator + currentNum, 0);
+
+console.log(sum);
+// Output: 15
+
+// The first argument of reduce() is the callback function, and the second is the initial value for the accumulator.
+
+// ******************************************
+// E. find()
+// ******************************************
+// The find() method returns the first element in the array that satisfies the provided testing function. 
+// If no elements satisfy the test, it returns undefined.
+
+
+const users = [{ name: 'Alice' }, { name: 'Bob' }, { name: 'Charlie' }];
+const alice = users.find((user) => user.name === 'Alice');
+
+console.log(alice);
+// Output: { name: 'Alice' }

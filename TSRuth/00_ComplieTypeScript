@@ -1,0 +1,7 @@
+
+// Para compilar un archivo TypeScript:
+// tsc your_file.ts
+
+
+// Para correr un archivo JavaScript:
+// node your_file.js
