@@ -73,6 +73,7 @@ console.log(myNumber.toString()); // "3.14159"
 // map(): Creates a new array by applying a function to every element.
 // filter(): Creates a new array containing only the elements that pass a test.
 // forEach(): Executes a provided function once for each array element.
+// reduce(): 
 
 
 let fruits: string[] = ["apple", "banana"];

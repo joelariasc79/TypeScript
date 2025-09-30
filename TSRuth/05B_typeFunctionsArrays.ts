@@ -16,6 +16,7 @@ const numbersArr: number[] = [1, 2, 3, 4, 5];
 numbersArr.forEach((num) => {
   console.log(num * 2);
 });
+
 // Output:
 // 2
 // 4
@@ -27,6 +28,10 @@ numbersArr.forEach((num) => {
 // Other Useful Array Iteration Methods
 // While forEach() is useful, other methods are better suited for specific tasks.
 
+// Esto es lo mísmo que el forEach:
+for (const num of numbersArr) {
+  console.log(num * 2);    // Output: 2, 4, 6, 8, 10
+}
 
 
 // ******************************************
@@ -37,6 +42,7 @@ numbersArr.forEach((num) => {
 // This is perfect for transforming data.
 
 const numbersArr2: number[] = [1, 2, 3, 4, 5];
+
 const doubledNumbers: number[] = numbersArr2.map((num) => num * 2);
 
 console.log(doubledNumbers);
@@ -52,7 +58,13 @@ console.log(doubledNumbers);
 // The filter() method creates a new array containing only the elements that pass a test implemented by a provided function.
 
 const numbersArr3: number[] = [1, 2, 3, 4, 5];
-const evenNumbers: number[] = numbersArr3.filter((num) => num % 2 === 0);
+const evenNumbers: number[] = numbersArr3.filter((num) => num % 2 === 0); // ==== 0 significa que es igual a 0
+// 1 / 2 = 0 -> 1%2 = 1  1->1, no porque num % 2 -> 1 % 2 -> 1 y eso es diferente de 0
+// 2 / 2 = 1 -> 2%2 = 0  2->0, si porque num % 2 -> 2 % 2 -> 0 
+// 3 / 2 = 1 -> 3%2 = 1  3->1, no porque num % 2 -> 3 % 2 -> 1 y eso es diferente de 0
+// 4 / 2 = 2 -> 4%2 = 0  4->0, si porque num % 2 -> 4 % 2 -> 0 
+// 5 / 2 = 2 -> 5%2 = 0  5->1, no porque num % 2 -> 5 % 2 -> 1 y eso es diferente de 0
+// num / 2 ->  num % 2 -> 
 
 console.log(evenNumbers);
 // Output: [2, 4]
@@ -69,6 +81,11 @@ console.log(evenNumbers);
 
 const numbers: number[] = [1, 2, 3, 4, 5];
 const sum: number = numbers.reduce((accumulator, currentNum) => accumulator + currentNum, 0);
+// accumulator = 0, currentNum = 1, accumulator + currentNum, 0 + 1 -> accumulator: 1
+// accumulator = 1, currentNum = 2, accumulator + currentNum, 1 + 2 -> accumulator: 3
+// accumulator = 3, currentNum = 3, accumulator + currentNum, 3 + 3 -> accumulator: 6
+// accumulator = 6, currentNum = 4, accumulator + currentNum, 6 + 4 -> accumulator: 10
+// accumulator = 10, currentNum = 5, accumulator + currentNum, 10 + 5 -> accumulator: 15 -> sum
 
 console.log(sum);
 // Output: 15
@@ -82,8 +99,8 @@ console.log(sum);
 // If no elements satisfy the test, it returns undefined.
 
 
-const users = [{ name: 'Alice' }, { name: 'Bob' }, { name: 'Charlie' }];
+const users = [{ name: 'Alice', lastName: 'Smith' }, { name: 'Bob', lastName: 'Perez'  }, { name: 'Charlie', lastName: 'Hernandez'  }];
 const alice = users.find((user) => user.name === 'Alice');
 
 console.log(alice);
-// Output: { name: 'Alice' }
+// Output: { name: 'Alice', lastName: 'Smith' } }
